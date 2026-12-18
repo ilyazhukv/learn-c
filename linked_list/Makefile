@@ -1,0 +1,26 @@
+CC := clang
+CFLAGS := -Wall -Wextra -Werror -g
+CFILES := $(wildcard src/*.c)
+TARGET := bin/linked_list
+ASAN := bin/linked_list-asan
+
+all: $(TARGET) $(ASAN)
+
+$(TARGET) $(ASAN): $(CFILES)
+	@mkdir -p bin
+	$(CC) $(CFLAGS) $^ -o $@
+
+run: $(TARGET)
+	./$(TARGET)
+
+asan: CFLAGS += -fsanitize=address,undefined
+asan: $(ASAN)
+	./$(ASAN)
+
+valgrind: $(TARGET)
+	valgrind ./$(TARGET)
+
+clean:
+	rm -rf bin
+
+.PHONY: all run asan valgrind clean
