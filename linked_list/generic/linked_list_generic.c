@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Hayes
+// SPDX-License-Identifier: MIT
+
 #include "linked_list.h"
 #include <stdio.h>
 

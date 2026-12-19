@@ -1,3 +1,6 @@
+/* Copyright (c) 2026 Hayes */
+/* SPDX-License-Identifier: MIT */
+
 #ifndef LINKED_LIST_NODE_H
 #define LINKED_LIST_NODE_H
 
