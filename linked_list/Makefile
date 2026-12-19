@@ -1,6 +1,6 @@
 CC := clang
 CFLAGS := -Wall -Wextra -Werror -g
-CFILES := $(wildcard src/*.c)
+CFILES := $(wildcard generic/*.c)
 TARGET := bin/linked_list
 ASAN := bin/linked_list-asan
 
