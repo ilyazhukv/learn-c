@@ -16,7 +16,7 @@ $(TARGET) $(ASAN): $(CFILES)
 run: $(TARGET)
 	./$(TARGET)
 
-asan: CFLAGS += -fsanitize=address,undefined
+$(ASAN): CFLAGS += -fsanitize=address,undefined
 asan: $(ASAN)
 	./$(ASAN)
 

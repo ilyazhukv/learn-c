@@ -2,11 +2,18 @@
 // SPDX-License-Identifier: MIT
 
 #include "linked_list.h"
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 Node *push_front(Node *head, void *data)
 {
+    assert(data != NULL);
+
+    if (data == NULL) {
+        return head;
+    }
+
     Node *new_node = malloc(sizeof *new_node);
     if (new_node == NULL) {
         return head;
@@ -20,6 +27,12 @@ Node *push_front(Node *head, void *data)
 
 Node *push_back(Node *head, void *data)
 {
+    assert(data != NULL);
+
+    if (data == NULL) {
+        return head;
+    }
+
     Node *new_node = malloc(sizeof *new_node);
     if (new_node == NULL) {
         return head;
@@ -44,11 +57,14 @@ Node *push_back(Node *head, void *data)
 
 Node *remove_data(Node *head, void *data, int (*cmp)(const void *, const void *), void (*free_data)(void *))
 {
-    if (head == NULL) {
+    assert(data != NULL);
+    assert(cmp != NULL);
+
+    if (head == NULL || data == NULL || cmp == NULL) {
         return head;
     }
 
-    while (head != NULL && cmp(head->data, data)) {
+    while (head != NULL && cmp(head->data, data) == 0) {
         Node *next = head->next;
         if (free_data != NULL) {
             free_data(head->data);
@@ -61,7 +77,7 @@ Node *remove_data(Node *head, void *data, int (*cmp)(const void *, const void *)
     Node *prev = NULL;
 
     while (current != NULL) {
-        if (cmp(current->data, data)) {
+        if (cmp(current->data, data) == 0) {
             prev->next = current->next;
             if (free_data != NULL) {
                 free_data(current->data);
@@ -99,6 +115,12 @@ Node *reverse_list(Node *head)
 
 void print_list(const Node *head, void (*print_data)(const void *))
 {
+    assert(print_data != NULL);
+
+    if (print_data == NULL) {
+        return;
+    }
+
     while (head != NULL) {
         print_data(head->data);
         head = head->next;

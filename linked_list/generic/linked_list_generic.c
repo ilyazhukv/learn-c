@@ -7,22 +7,22 @@
 // CMP GENERIC
 int cmp_char(const void *a, const void *b)
 {
-    return *(const char *)a == *(const char *)b ? 1 : 0;
+    return *(const char *)a == *(const char *)b ? 0 : 1;
 }
 
 int cmp_int(const void *a, const void *b)
 {
-    return *(const int *)a == *(const int *)b ? 1 : 0;
+    return *(const int *)a == *(const int *)b ? 0 : 1;
 }
 
 int cmp_float(const void *a, const void *b)
 {
-    return *(const float *)a == *(const float *)b ? 1 : 0;
+    return *(const float *)a == *(const float *)b ? 0 : 1;
 }
 
 int cmp_double(const void *a, const void *b)
 {
-    return *(const double *)a == *(const double *)b ? 1 : 0;
+    return *(const double *)a == *(const double *)b ? 0 : 1;
 }
 
 // PRINT GENERIC

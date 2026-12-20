@@ -20,12 +20,10 @@ int main(void)
         int_list = push_back(int_list, data);
     }
 
-    int *data = malloc(sizeof(int));
-    *data = 2;
-    int_list = remove_data(int_list, data, cmp_int, free);
-    *data = -2;
-    int_list = remove_data(int_list, data, cmp_int, free);
-    free(data);
+    int data = 2;
+    int_list = remove_data(int_list, &data, cmp_int, free);
+    data = -2;
+    int_list = remove_data(int_list, &data, cmp_int, free);
 
     int_list = reverse_list(int_list);
     print_list(int_list, print_int);
